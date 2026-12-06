@@ -25,7 +25,12 @@
           packages.default = pkgs.stdenv.mkDerivation {
             name = "sg2000-disclosure-site";
             src = ./.;
-            nativeBuildInputs = [ pkgs.zola ];
+            # zola builds its HTTP client (for load_data) at start and, since 0.23, fails
+            # without the system's CA certificates, even for a site that fetches nothing.
+            nativeBuildInputs = [
+              pkgs.zola
+              pkgs.cacert
+            ];
             buildPhase = ''
               runHook preBuild
               zola build --output-dir public
