@@ -6,7 +6,7 @@
   # overlay, no onsite/kiosk variant, no onboarding-artifact plumbing -- just the
   # static-site build. `nix build` -> $out/public.
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-parts.url = "github:hercules-ci/flake-parts";
   };
 
@@ -47,7 +47,7 @@
           devShells.default = pkgs.mkShell {
             packages = with pkgs; [
               zola
-              nixfmt-rfc-style
+              nixfmt
             ];
           };
         };
